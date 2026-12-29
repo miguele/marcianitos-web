@@ -208,3 +208,17 @@ body:has(#es:target) .brand-document .brand-logo-es { display:block; }
 .brand-document[data-brand-language="es"] .brand-logo-en { display:none; }
 .brand-document[data-brand-language="es"] .brand-logo-es { display:block; }
 @media(max-width:650px){ .brand { gap:8px; min-height:44px; margin-right:0; } .brand .brand-icon { width:36px; height:36px; } .brand .brand-logo { max-width:154px; max-height:43px; } .top .wrap { justify-content:center; } .nav { justify-content:center; } }
+
+/* Authentic combat excerpts: only the central playfield, no foreign-language HUD. */
+.combat-crop{position:relative;width:100%;aspect-ratio:360/480;overflow:hidden;border-radius:4px;background:#060a12}
+.combat-crop img,.screen .combat-crop img{position:absolute;width:100%;height:auto;max-width:none;top:-26.6666667%;left:0;aspect-ratio:auto;object-fit:initial;border-radius:0}
+.screens-combat .screen{align-self:center}
+.screens-combat .screen.back{width:44%}
+.screens-combat .screen.front{width:53%}
+.combat-frame{padding:6px;border:1px solid #425f7b;background:#040712;border-radius:8px}
+.gallery-diverse{align-items:start}
+.gallery-diverse .combat-figure .combat-crop{aspect-ratio:360/480}
+.gallery-diverse a img{width:100%;height:auto;aspect-ratio:480/853;object-fit:cover}
+.doc-language-note{padding:13px 17px;border-left:3px solid var(--cyan);background:var(--panel);margin-bottom:25px}
+.cover-band.wrap{margin-inline:auto}
+@media(max-width:650px){.screens-combat .screen.back{width:45%}.screens-combat .screen.front{width:54%}}
