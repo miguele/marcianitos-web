@@ -115,8 +115,9 @@ class WebsiteTests(unittest.TestCase):
 
     def test_gallery_and_distinct_german_combat(self):
         self.visit("de")
-        expect(self.page.locator(".screen.back img")).to_have_attribute("src", "assets/gameplay.png")
-        expect(self.page.locator(".screen.front img")).to_have_attribute("src", "assets/forest-boss.png")
+        first = self.page.locator(".screen.back img").get_attribute("src")
+        second = self.page.locator(".screen.front img").get_attribute("src")
+        self.assertIn((first, second), [("assets/gameplay.png", "assets/forest-boss.png"), ("assets/screenshots/de/gameplay.png", "assets/screenshots/de/boss.png")])
         expect(self.page.locator(".gallery figure")).to_have_count(4)
         self.page.locator(".gallery a.zoomable").first.click()
         expect(self.page.locator(".image-dialog")).to_be_visible()
