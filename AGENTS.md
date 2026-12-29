@@ -13,3 +13,9 @@ Use the relevant project-local skills before changing the design. Keep all URLs 
 ## Artwork provenance
 
 The six files under assets/ are byte-identical copies of approved promotional images from the game repository at commit be3e3b7949e8688194f383b6649c1a79595e811b. Screenshots are game-engine captures, not a claim about a human player or physical Bluetooth testing. Do not expose the private repo or replace the screenshots with generated gameplay.
+
+## Motion and localization update
+
+Reference: [Emil Kowalski design engineering](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng), [Vercel web animation design](https://github.com/vercel-labs/open-agents/tree/main/.agents/skills/web-animation-design), and [MDN scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations). Use short, composited transforms/opacity; no dependency for simple effects; reduced motion and keyboard support are required. Nine static landing pages. Language navigation belongs only in the header; privacy/support remain EN/ES and are labeled EN where relevant. New translations need native review.
+
+Original menu composite contains EN, PT-BR, HI and ZH; only show the matching crop. ES uses existing ES gameplay captures. Other locales use original text-free game environments until genuine localized captures are generated. Never retouch HUD text or pass artwork off as a screenshot. Run `python3 tools/refresh-screenshots.py /path/to/marcianitos` locally with game build dependencies and visually inspect all captures before committing. Do not trigger paid CI to generate media.
