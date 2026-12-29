@@ -14,3 +14,13 @@ GitHub Pages: deploy from `main`, root folder. Privacy URL: https://miguele.gith
 Local preview: `python3 -m http.server 8000`, then open http://localhost:8000.
 
 Design and maintenance guidance: see [AGENTS.md](AGENTS.md) and project-local skills. No tracking scripts or paid resources. Review public claims and privacy before each release.
+
+## Browser regression tests (Playwright)
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+python -m unittest discover -s tests -v
+```
+
+The suite serves the checked-out website locally and checks all 9 language variants, language retention in privacy/support, mobile and desktop alignment at four widths, loading of real assets and gallery interactions. Optional: set `PW_CHROMIUM_EXECUTABLE` to an existing Chromium binary. GitHub Actions uses a standard Ubuntu runner in this public repository; no cloud credentials or paid services are required.
