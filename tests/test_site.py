@@ -32,7 +32,7 @@ class WebsiteTests(unittest.TestCase):
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
-        cls.base = f"http://127.0.0.1:{cls.server.server_port}/"
+        cls.base = os.environ.get("PW_BASE_URL", f"http://127.0.0.1:{cls.server.server_port}/").rstrip("/") + "/"
         cls.pw = sync_playwright().start()
         cls.addClassCleanup(cls.pw.stop)
         cls.addClassCleanup(cls.server.server_close)
@@ -69,6 +69,8 @@ class WebsiteTests(unittest.TestCase):
                 self.page.locator(".language-menu summary").click()
                 self.page.locator(f'.language-menu a[hreflang="{lang}"]').click()
                 expect(self.page.locator("html")).to_have_attribute("lang", lang)
+                expect(self.page.locator("html")).to_have_attribute("translate", "no")
+                expect(self.page.locator('meta[name="google"]')).to_have_attribute("content", "notranslate")
                 expect(self.page.locator(".top .brand-logo")).to_have_attribute("src", f"assets/logo-{locale}.png")
                 expect(self.page.locator(".top .nav > a").first).to_have_text(nav)
                 expect(self.page.locator(".language-menu a[aria-current]")).to_have_attribute("hreflang", lang)
@@ -82,6 +84,15 @@ class WebsiteTests(unittest.TestCase):
                     image.evaluate("(e) => e.decode()")
                 self.check_centered("#follow")
                 self.check_centered("footer .wrap")
+                screenshot_dir = os.environ.get("PW_SCREENSHOT_DIR")
+                if screenshot_dir:
+                    dest = Path(screenshot_dir)
+                    dest.mkdir(parents=True, exist_ok=True)
+                    for width in (1440, 390):
+                        self.page.set_viewport_size({"width":width,"height":900})
+                        self.page.evaluate("window.scrollTo(0,0)")
+                        self.page.screenshot(path=str(dest / f"{locale}-{width}.png"), full_page=True, animations="disabled")
+                    self.page.set_viewport_size({"width":1440,"height":900})
 
     def test_responsive_layout(self):
         for width in (320, 390, 768, 1440):
@@ -112,6 +123,18 @@ class WebsiteTests(unittest.TestCase):
                     expect(self.page.locator(".language-menu a[aria-current]")).to_have_attribute("hreflang", lang)
                 self.page.locator(".top .brand").click()
                 expect(self.page.locator("html")).to_have_attribute("lang", lang)
+
+    def test_language_switch_inside_documents(self):
+        self.visit("de")
+        self.page.locator('.top .nav > a[href^="privacy.html"]').click()
+        self.page.locator(".language-menu summary").click()
+        self.page.locator('.language-menu a[hreflang="fr"]').click()
+        self.assertIn("privacy.html?lang=fr", self.page.url)
+        expect(self.page.locator(".top .brand-logo")).to_have_attribute("src", "assets/logo-fr.png")
+        self.page.locator('.top .nav > a[href^="support.html"]').click()
+        self.assertIn("support.html?lang=fr", self.page.url)
+        self.page.locator(".top .brand").click()
+        expect(self.page.locator("html")).to_have_attribute("lang", "fr")
 
     def test_gallery_and_distinct_german_combat(self):
         self.visit("de")

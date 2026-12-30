@@ -24,3 +24,5 @@ python -m unittest discover -s tests -v
 ```
 
 The suite serves the checked-out website locally and checks all 9 language variants, language retention in privacy/support, mobile and desktop alignment at four widths, loading of real assets and gallery interactions. Optional: set `PW_CHROMIUM_EXECUTABLE` to an existing Chromium binary. GitHub Actions uses a standard Ubuntu runner in this public repository; no cloud credentials or paid services are required.
+
+To verify the deployed website, set `PW_BASE_URL=https://miguele.github.io/marcianitos-web/` and optionally `PW_SCREENSHOT_DIR=browser-evidence`. The public CI checks the deployed version separately and saves full-page browser screenshots at desktop/mobile widths. The browser's automatic translation is disabled for these explicitly localized pages.
